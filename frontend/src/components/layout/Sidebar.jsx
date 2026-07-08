@@ -9,12 +9,14 @@ import {
   BarChartOutlined,
   UserOutlined,
   CalendarOutlined,
+  CheckSquareOutlined,
 } from "@ant-design/icons";
 
 const items = [
   { key: "/dashboard", icon: <DashboardOutlined />, label: "Dashboard" },
   { key: "/employees", icon: <TeamOutlined />, label: "Employees" },
   { key: "/departments", icon: <ApartmentOutlined />, label: "Departments" },
+  { key: "/attendance", icon: <CheckSquareOutlined />, label: "Attendance" },
   { key: "/payroll", icon: <DollarOutlined />, label: "Payroll" },
   { key: "/leaves", icon: <CalendarOutlined />, label: "Leaves" },
   { key: "/reports", icon: <BarChartOutlined />, label: "Reports" },

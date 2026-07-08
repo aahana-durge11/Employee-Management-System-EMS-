@@ -7,6 +7,7 @@ const LABELS = {
   employees: "Employees",
   departments: "Departments",
   payroll: "Payroll",
+  attendance: "Attendance",
   leaves: "Leaves",
   reports: "Reports",
   profile: "Profile",

@@ -5,6 +5,7 @@ from app.models.user import User
 from app.models.audit_log import AuditLog
 from app.models.leave import Leave
 from app.models.announcement import Announcement
+from app.models.attendance import Attendance
 from app.models.enums import (
     UserRole,
     Gender,
@@ -13,6 +14,7 @@ from app.models.enums import (
     LeaveType,
     LeaveStatus,
     AnnouncementPriority,
+    AttendanceStatus,
 )
 
 __all__ = [
@@ -23,6 +25,7 @@ __all__ = [
     "AuditLog",
     "Leave",
     "Announcement",
+    "Attendance",
     "UserRole",
     "Gender",
     "EmploymentType",
@@ -30,4 +33,5 @@ __all__ = [
     "LeaveType",
     "LeaveStatus",
     "AnnouncementPriority",
+    "AttendanceStatus",
 ]

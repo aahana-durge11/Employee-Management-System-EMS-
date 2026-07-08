@@ -11,6 +11,7 @@ import {
   BarChartOutlined,
   UserOutlined,
   CalendarOutlined,
+  CheckSquareOutlined,
 } from "@ant-design/icons";
 
 import { closeCommandPalette, openCommandPalette } from "../../redux/slices/uiSlice";
@@ -21,6 +22,7 @@ const PAGES = [
   { label: "Dashboard", path: "/dashboard", icon: <DashboardOutlined /> },
   { label: "Employees", path: "/employees", icon: <TeamOutlined /> },
   { label: "Departments", path: "/departments", icon: <ApartmentOutlined /> },
+  { label: "Attendance", path: "/attendance", icon: <CheckSquareOutlined /> },
   { label: "Payroll", path: "/payroll", icon: <DollarOutlined /> },
   { label: "Leaves", path: "/leaves", icon: <CalendarOutlined /> },
   { label: "Reports", path: "/reports", icon: <BarChartOutlined /> },
