@@ -104,7 +104,7 @@ export default function Employees() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-lg bg-white p-4 shadow-sm dark:bg-slate-900">
+      <div className="grid grid-cols-3 gap-2 rounded-lg bg-white p-3 shadow-sm sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:p-4 dark:bg-slate-900">
         <SearchBar
           placeholder="Search by name or email"
           value={filters.search}

@@ -1,4 +1,4 @@
-import { Avatar, Dropdown, Switch, Tooltip } from "antd";
+import { Dropdown, Switch, Tooltip } from "antd";
 import {
   MenuFoldOutlined,
   MenuUnfoldOutlined,
@@ -17,6 +17,7 @@ import { useIsMobile } from "../../hooks/useMediaQuery";
 import Breadcrumbs from "./Breadcrumbs";
 import NotificationBell from "./NotificationBell";
 import QuickAddMenu from "./QuickAddMenu";
+import UserAvatar from "../common/UserAvatar";
 
 export default function Navbar() {
   const dispatch = useDispatch();
@@ -76,7 +77,7 @@ export default function Navbar() {
 
         <Dropdown menu={{ items: menuItems }} placement="bottomRight" trigger={["click"]}>
           <div className="flex cursor-pointer items-center gap-2 rounded px-1.5 py-1 hover:bg-slate-100 sm:px-2 dark:hover:bg-slate-800">
-            <Avatar icon={<UserOutlined />} className="bg-brand-500" />
+            <UserAvatar name={user?.username} size={36} />
             <div className="hidden text-left sm:block">
               <p className="text-sm font-medium leading-tight text-slate-800 dark:text-slate-100">
                 {user?.username}

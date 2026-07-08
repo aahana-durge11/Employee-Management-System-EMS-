@@ -1,10 +1,10 @@
 import { useSelector } from "react-redux";
-import { Card, Descriptions, Avatar, Tag } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import { Card, Descriptions, Tag } from "antd";
 import dayjs from "dayjs";
 
 import { useEmployee } from "../hooks/useEmployees";
 import LoadingSpinner from "../components/common/LoadingSpinner";
+import UserAvatar from "../components/common/UserAvatar";
 import { STATUS_COLORS, formatINR } from "../utils/constants";
 
 export default function Profile() {
@@ -20,7 +20,7 @@ export default function Profile() {
 
       <Card className="shadow-sm">
         <div className="mb-6 flex items-center gap-4">
-          <Avatar size={64} icon={<UserOutlined />} className="bg-brand-500" />
+          <UserAvatar name={user?.username} size={64} />
           <div>
             <p className="text-lg font-semibold text-slate-800 dark:text-slate-100">{user?.username}</p>
             <Tag color="blue" className="capitalize">

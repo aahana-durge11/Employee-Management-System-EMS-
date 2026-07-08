@@ -49,8 +49,6 @@ export const ANNOUNCEMENT_PRIORITY_OPTIONS = [
 ];
 
 export const formatINR = (value) =>
-  new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
+  Number(value ?? 0).toLocaleString("en-IN", {
     maximumFractionDigits: 0,
-  }).format(value ?? 0);
+  });

@@ -15,7 +15,7 @@ export default function FilterDropdown({
       value={value ?? undefined}
       onChange={(val) => onChange(val ?? null)}
       options={options}
-      className={`min-w-[160px] ${className}`}
+      className={`w-full sm:w-auto sm:min-w-[160px] ${className}`}
     />
   );
 }

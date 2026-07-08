@@ -1,8 +1,8 @@
-import { Drawer, Descriptions, Tag, Avatar, Tabs, Table, Empty } from "antd";
-import { UserOutlined } from "@ant-design/icons";
+import { Drawer, Descriptions, Tag, Tabs, Table, Empty } from "antd";
 import dayjs from "dayjs";
 
 import LoadingSpinner from "../common/LoadingSpinner";
+import UserAvatar from "../common/UserAvatar";
 import { useEmployee } from "../../hooks/useEmployees";
 import { usePayrollList } from "../../hooks/usePayroll";
 import { useLeaves } from "../../hooks/useLeaves";
@@ -54,7 +54,7 @@ export default function EmployeeDetailDrawer({ employeeId, open, onClose, onEdit
       ) : (
         <div className="space-y-5">
           <div className="flex items-center gap-4">
-            <Avatar size={64} icon={<UserOutlined />} className="bg-brand-500" />
+            <UserAvatar name={`${employee.first_name} ${employee.last_name}`} size={64} />
             <div>
               <p className="text-lg font-semibold text-slate-800 dark:text-slate-100">
                 {employee.first_name} {employee.last_name}
