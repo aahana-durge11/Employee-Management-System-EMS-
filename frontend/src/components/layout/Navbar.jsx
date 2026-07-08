@@ -30,7 +30,7 @@ export default function Navbar() {
   const menuItems = [
     { key: "profile", icon: <UserOutlined />, label: "My Profile", onClick: () => navigate("/profile") },
     { type: "divider" },
-    { key: "logout", icon: <LogoutOutlined />, label: "Logout", onClick: logout, danger: true },
+    { key: "logout", icon: <LogoutOutlined />, label: "Logout New", onClick: logout, danger: true },
   ];
 
   return (
