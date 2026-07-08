@@ -15,7 +15,17 @@ from app.models.department import Department
 from app.models.employee import Employee
 from app.models.payroll import Payroll
 from app.models.user import User
-from app.models.enums import Gender, EmploymentType, EmployeeStatus, UserRole
+from app.models.leave import Leave
+from app.models.announcement import Announcement
+from app.models.enums import (
+    Gender,
+    EmploymentType,
+    EmployeeStatus,
+    UserRole,
+    LeaveType,
+    LeaveStatus,
+    AnnouncementPriority,
+)
 
 random.seed(42)
 
@@ -199,6 +209,12 @@ def run_seed() -> None:
 
         # 2. Employees
         employees = _generate_employees(department_ids)
+
+        # Guarantee a couple of upcoming work anniversaries for the dashboard demo
+        today = date.today()
+        employees[2].joining_date = today.replace(year=today.year - 2) + timedelta(days=6)
+        employees[7].joining_date = today.replace(year=today.year - 5) + timedelta(days=14)
+
         db.add_all(employees)
         db.commit()
         for e in employees:
@@ -241,8 +257,92 @@ def run_seed() -> None:
         db.add_all(demo_users)
         db.commit()
 
-        print(f"Seeded {len(DEPARTMENTS)} departments, {len(employees)} employees, "
-              f"{len(payrolls)} payroll records, and {len(demo_users)} login users.")
+        # 5. Leave requests — a few guaranteed ones tied to the demo logins,
+        # plus a scattering across other employees so the approvals queue
+        # looks like a real inbox.
+        leaves = [
+            Leave(
+                employee_id=employees[1].employee_id,
+                leave_type=LeaveType.CASUAL,
+                start_date=today + timedelta(days=3),
+                end_date=today + timedelta(days=4),
+                reason="Family function",
+                status=LeaveStatus.PENDING,
+            ),
+            Leave(
+                employee_id=employees[1].employee_id,
+                leave_type=LeaveType.SICK,
+                start_date=today - timedelta(days=20),
+                end_date=today - timedelta(days=18),
+                reason="Fever",
+                status=LeaveStatus.APPROVED,
+                decided_by="hr_manager",
+            ),
+            Leave(
+                employee_id=employees[0].employee_id,
+                leave_type=LeaveType.EARNED,
+                start_date=today + timedelta(days=10),
+                end_date=today + timedelta(days=15),
+                reason="Family vacation",
+                status=LeaveStatus.PENDING,
+            ),
+        ]
+        for emp in random.sample(employees[3:20], k=6):
+            duration = random.randint(1, 4)
+            start = today + timedelta(days=random.randint(-15, 20))
+            leave_status = random.choice(
+                [LeaveStatus.PENDING, LeaveStatus.PENDING, LeaveStatus.APPROVED, LeaveStatus.REJECTED]
+            )
+            leaves.append(
+                Leave(
+                    employee_id=emp.employee_id,
+                    leave_type=random.choice(list(LeaveType)),
+                    start_date=start,
+                    end_date=start + timedelta(days=duration),
+                    reason="Personal",
+                    status=leave_status,
+                    decided_by=None if leave_status == LeaveStatus.PENDING else random.choice(["hr_manager", "admin"]),
+                )
+            )
+        db.add_all(leaves)
+        db.commit()
+
+        # 6. Announcements for the notification bell / dashboard feed
+        announcements = [
+            Announcement(
+                title="Welcome to the new EMS Portal!",
+                message="We've rolled out a brand new Employee Management System. Explore the dashboard, "
+                "apply for leave, and check out the new features.",
+                priority=AnnouncementPriority.HIGH,
+                created_by="admin",
+            ),
+            Announcement(
+                title="Q3 All-Hands Meeting",
+                message="Join us this Friday at 4 PM IST for the quarterly all-hands meeting in the main auditorium.",
+                priority=AnnouncementPriority.NORMAL,
+                created_by="hr_manager",
+            ),
+            Announcement(
+                title="Annual Health Checkup Camp",
+                message="Free annual health checkups will be conducted on-site next week. Sign up with HR.",
+                priority=AnnouncementPriority.NORMAL,
+                created_by="hr_manager",
+            ),
+            Announcement(
+                title="Scheduled Server Maintenance",
+                message="Internal tools will be unavailable between 11 PM and 1 AM IST tonight due to maintenance.",
+                priority=AnnouncementPriority.CRITICAL,
+                created_by="admin",
+            ),
+        ]
+        db.add_all(announcements)
+        db.commit()
+
+        print(
+            f"Seeded {len(DEPARTMENTS)} departments, {len(employees)} employees, "
+            f"{len(payrolls)} payroll records, {len(demo_users)} login users, "
+            f"{len(leaves)} leave requests, and {len(announcements)} announcements."
+        )
     finally:
         db.close()
 

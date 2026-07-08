@@ -25,6 +25,29 @@ export const STATUS_COLORS = {
   Terminated: "red",
 };
 
+export const LEAVE_TYPE_OPTIONS = [
+  { label: "Casual", value: "Casual" },
+  { label: "Sick", value: "Sick" },
+  { label: "Earned", value: "Earned" },
+  { label: "Unpaid", value: "Unpaid" },
+  { label: "Maternity", value: "Maternity" },
+  { label: "Paternity", value: "Paternity" },
+];
+
+export const LEAVE_STATUS_COLORS = {
+  Pending: "gold",
+  Approved: "green",
+  Rejected: "red",
+  Cancelled: "default",
+};
+
+export const ANNOUNCEMENT_PRIORITY_OPTIONS = [
+  { label: "Low", value: "Low" },
+  { label: "Normal", value: "Normal" },
+  { label: "High", value: "High" },
+  { label: "Critical", value: "Critical" },
+];
+
 export const formatINR = (value) =>
   new Intl.NumberFormat("en-IN", {
     style: "currency",
