@@ -41,6 +41,22 @@ export const LEAVE_STATUS_COLORS = {
   Cancelled: "default",
 };
 
+export const ATTENDANCE_STATUS_OPTIONS = [
+  { label: "Present", value: "Present" },
+  { label: "Absent", value: "Absent" },
+  { label: "On Leave", value: "On Leave" },
+  { label: "Late", value: "Late" },
+  { label: "Half Day", value: "Half Day" },
+];
+
+export const ATTENDANCE_STATUS_COLORS = {
+  Present: "green",
+  Absent: "red",
+  "On Leave": "blue",
+  Late: "orange",
+  "Half Day": "gold",
+};
+
 export const ANNOUNCEMENT_PRIORITY_OPTIONS = [
   { label: "Low", value: "Low" },
   { label: "Normal", value: "Normal" },

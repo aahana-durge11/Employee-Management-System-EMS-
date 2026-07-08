@@ -49,3 +49,11 @@ class AnnouncementPriority(str, enum.Enum):
     NORMAL = "Normal"
     HIGH = "High"
     CRITICAL = "Critical"
+
+
+class AttendanceStatus(str, enum.Enum):
+    PRESENT = "Present"
+    ABSENT = "Absent"
+    ON_LEAVE = "On Leave"
+    LATE = "Late"
+    HALF_DAY = "Half Day"
