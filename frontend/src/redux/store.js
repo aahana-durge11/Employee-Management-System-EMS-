@@ -4,6 +4,7 @@ import authReducer from "./slices/authSlice";
 import employeeReducer from "./slices/employeeSlice";
 import departmentReducer from "./slices/departmentSlice";
 import payrollReducer from "./slices/payrollSlice";
+import leaveReducer from "./slices/leaveSlice";
 import uiReducer from "./slices/uiSlice";
 
 export const store = configureStore({
@@ -12,6 +13,7 @@ export const store = configureStore({
     employee: employeeReducer,
     department: departmentReducer,
     payroll: payrollReducer,
+    leave: leaveReducer,
     ui: uiReducer,
   },
 });

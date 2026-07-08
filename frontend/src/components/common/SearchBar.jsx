@@ -9,7 +9,7 @@ export default function SearchBar({ placeholder = "Search...", value, onChange, 
       placeholder={placeholder}
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className={`max-w-xs ${className}`}
+      className={`w-full sm:w-auto sm:max-w-xs ${className}`}
     />
   );
 }

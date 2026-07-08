@@ -1,8 +1,9 @@
 import { Table, Space, Button, Tooltip } from "antd";
-import { EditOutlined, DeleteOutlined } from "@ant-design/icons";
+import { EditOutlined, DeleteOutlined, FilePdfOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 
 import { formatINR } from "../../utils/constants";
+import { exportPayslipToPDF } from "../../utils/pdfExport";
 
 export default function PayrollTable({ data, loading, pagination, onTableChange, onEdit, onDelete }) {
   const columns = [
@@ -27,9 +28,12 @@ export default function PayrollTable({ data, loading, pagination, onTableChange,
     {
       title: "Actions",
       key: "actions",
-      width: 110,
+      width: 140,
       render: (_, record) => (
         <Space>
+          <Tooltip title="Download Payslip">
+            <Button size="small" icon={<FilePdfOutlined />} onClick={() => exportPayslipToPDF(record)} />
+          </Tooltip>
           <Tooltip title="Edit">
             <Button size="small" icon={<EditOutlined />} onClick={() => onEdit(record)} />
           </Tooltip>

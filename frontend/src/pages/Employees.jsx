@@ -5,6 +5,7 @@ import { PlusOutlined, DownloadOutlined } from "@ant-design/icons";
 
 import EmployeeTable from "../components/employees/EmployeeTable";
 import EmployeeForm from "../components/employees/EmployeeForm";
+import EmployeeDetailDrawer from "../components/employees/EmployeeDetailDrawer";
 import ConfirmationModal from "../components/common/ConfirmationModal";
 import SearchBar from "../components/common/SearchBar";
 import FilterDropdown from "../components/common/FilterDropdown";
@@ -27,6 +28,7 @@ export default function Employees() {
   const dispatch = useDispatch();
   const { filters, pagination, selectedEmployee, isFormOpen } = useSelector((state) => state.employee);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [viewingEmployeeId, setViewingEmployeeId] = useState(null);
 
   const queryParams = useMemo(
     () => ({
@@ -102,7 +104,7 @@ export default function Employees() {
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 rounded-lg bg-white p-4 shadow-sm dark:bg-slate-900">
+      <div className="grid grid-cols-3 gap-2 rounded-lg bg-white p-3 shadow-sm sm:flex sm:flex-wrap sm:items-center sm:gap-3 sm:p-4 dark:bg-slate-900">
         <SearchBar
           placeholder="Search by name or email"
           value={filters.search}
@@ -134,7 +136,7 @@ export default function Employees() {
           }}
           onTableChange={handleTableChange}
           onEdit={(record) => dispatch(openEmployeeForm(record))}
-          onView={(record) => dispatch(openEmployeeForm(record))}
+          onView={(record) => setViewingEmployeeId(record.employee_id)}
           onDelete={(record) => setDeleteTarget(record)}
         />
       </div>
@@ -146,6 +148,16 @@ export default function Employees() {
         onSubmit={handleSubmit}
         onCancel={() => dispatch(closeEmployeeForm())}
         loading={createMutation.isPending || updateMutation.isPending}
+      />
+
+      <EmployeeDetailDrawer
+        employeeId={viewingEmployeeId}
+        open={Boolean(viewingEmployeeId)}
+        onClose={() => setViewingEmployeeId(null)}
+        onEdit={(employee) => {
+          setViewingEmployeeId(null);
+          dispatch(openEmployeeForm(employee));
+        }}
       />
 
       <ConfirmationModal

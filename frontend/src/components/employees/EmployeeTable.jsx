@@ -3,6 +3,7 @@ import { EditOutlined, DeleteOutlined, EyeOutlined } from "@ant-design/icons";
 import dayjs from "dayjs";
 
 import { STATUS_COLORS, formatINR } from "../../utils/constants";
+import UserAvatar from "../common/UserAvatar";
 
 export default function EmployeeTable({
   data,
@@ -26,9 +27,10 @@ export default function EmployeeTable({
       key: "name",
       render: (_, record) => (
         <button
-          className="text-left font-medium text-brand-600 hover:underline"
+          className="flex items-center gap-2 text-left font-medium text-brand-600 hover:underline"
           onClick={() => onView(record)}
         >
+          <UserAvatar name={`${record.first_name} ${record.last_name}`} size={28} />
           {record.first_name} {record.last_name}
         </button>
       ),

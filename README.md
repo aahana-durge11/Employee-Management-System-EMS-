@@ -12,7 +12,8 @@ producer/consumer event bus (stand-in for Kafka/RabbitMQ) that powers an
 audit trail / recent-activity feed.
 
 **Frontend:** React (Vite), Tailwind CSS, Ant Design, Redux Toolkit, TanStack
-React Query, Axios, React Router, Recharts.
+React Query, Axios, React Router, Recharts. Fully responsive shell (desktop
+sider / mobile drawer) with a Cmd+K command palette and a live notification bell.
 
 ## Project Structure
 
@@ -23,7 +24,7 @@ ems/
 │   ├── app/
 │   │   ├── core/            # config, security (JWT/bcrypt), RBAC deps
 │   │   ├── database/        # SQLAlchemy engine/session/base
-│   │   ├── models/          # ORM models (Employee, Department, Payroll, User, AuditLog)
+│   │   ├── models/          # ORM models (Employee, Department, Payroll, User, Leave, Announcement, AuditLog)
 │   │   ├── schemas/         # Pydantic request/response schemas
 │   │   ├── routers/         # FastAPI route handlers
 │   │   ├── services/        # Business logic (pagination, search, filter, sort)
@@ -32,10 +33,10 @@ ems/
 │   └── alembic/             # DB migrations
 └── frontend/
     └── src/
-        ├── components/       # layout/, common/, dashboard/, employees/, departments/, payroll/
-        ├── pages/            # Login, Dashboard, Employees, Departments, Payroll, Reports, Profile
-        ├── redux/            # store + slices (auth, employee, department, payroll, ui)
-        ├── hooks/            # React Query hooks (useEmployees, useDepartments, usePayroll, ...)
+        ├── components/       # layout/, common/, dashboard/, employees/, departments/, payroll/, leaves/
+        ├── pages/            # Login, Dashboard, Employees, Departments, Payroll, Leaves, Reports, Profile
+        ├── redux/            # store + slices (auth, employee, department, payroll, leave, ui)
+        ├── hooks/            # React Query hooks (useEmployees, useDepartments, usePayroll, useLeaves, ...)
         ├── services/         # Axios API clients
         └── routes/           # ProtectedRoute, AppRoutes
 ```
@@ -98,16 +99,37 @@ All accounts use dummy authentication (JWT issued against seeded users).
 | Employee | `employee1`    | `Employee@123` |
 
 Role-based access: only Admin/HR can create or edit employees, departments,
-and payroll; only Admin can delete them. All authenticated roles can view.
+and payroll; only Admin can delete them. Admin/HR/Manager can approve or
+reject leave requests. All authenticated roles can view, and any linked
+employee can apply for their own leave.
+
+> **Using Swagger's "Authorize" button:** enter the `admin`/`Admin@123`
+> credentials directly — leave `client_id`/`client_secret` blank, they aren't
+> used by this API.
 
 ## Key Features
 
 - **Employee/Department/Payroll CRUD** with pagination, search (by name/email),
   filtering (department, status), and sorting.
+- **Leave Management**: employees apply for time off; Admin/HR/Manager see a
+  live approvals queue (approve/reject) with badge counts in the nav and the
+  notification bell.
+- **Announcements**: Admin/HR can post company-wide announcements with a
+  priority level; everyone sees them in the notification bell and on the
+  dashboard feed.
+- **Employee detail drawer**: click any employee name for a read-only profile
+  view with tabs for Overview, Payroll History, and Leave History.
 - **JWT authentication + RBAC** enforced both by API dependencies and hidden
   UI actions.
-- **Dashboard** with summary cards, an "Employees per Department" bar chart,
-  an "Employee Status" pie chart, and a live recent-activity feed.
+- **Dashboard** with summary cards, a pending-approvals banner (privileged
+  roles), an "Employees per Department" bar chart, an "Employee Status" pie
+  chart, an "Upcoming Work Anniversaries" widget, an announcements feed, and
+  a live recent-activity log.
+- **Command palette** (Ctrl/Cmd+K): fuzzy-jump to any page, employee, or
+  department from anywhere in the app.
+- **Fully responsive shell**: collapsible sider on desktop, an overlay Drawer
+  sidebar on mobile (<768px), and a header that condenses to icon-only
+  controls on small screens.
 - **Event bus** (`backend/app/utils/messaging.py`): mutations publish domain
   events onto an in-memory queue consumed by a background thread that writes
   to the `audit_logs` table — the same producer/consumer shape as a real
